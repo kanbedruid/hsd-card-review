@@ -68,21 +68,31 @@ footer b{font:600 17px Georgia,serif;color:#f7dea9;letter-spacing:.025em}
 .grade{text-align:center;color:#155843}
 .grade[data-tone="high"]{color:#916024}
 .grade[data-tone="low"]{color:#87391e}
-#number{font:normal 76px/1.08 Georgia,serif;letter-spacing:-.045em}
-#badge{font:700 21px/1.5 var(--serif);letter-spacing:.09em;margin-left:.09em}
-#radar{width:calc(100% + 22px);max-width:425px;margin:16px auto 24px;position:relative;left:50%;transform:translateX(-50%);margin-left:0;isolation:isolate}
+#number{font:normal 56px/.95 Georgia,serif;letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums}
+#badge{display:block;font:700 15px/1.45 var(--serif);letter-spacing:.035em;margin-top:4px}
+#radar{width:calc(100% + 22px);max-width:358px;margin:16px auto 21px;position:relative;left:50%;transform:translateX(-50%);margin-left:0;isolation:isolate}
 #radar svg{width:100%;display:block;overflow:visible}
 #ratings{margin:0;position:absolute;inset:0}
 #ratings div{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
 #ratings dt{font-weight:550;font-size:clamp(14px,3.8vw,16px);line-height:1.4;color:#33493f}
 #ratings dd{margin:2px 0 0;font:600 clamp(21px,5.9vw,25px)/1.08 Georgia,serif;color:#185647;font-variant-numeric:tabular-nums}
-#badge{display:flex;align-items:center;gap:12px;justify-content:center}
-#badge:after,#badge:before{content:"";display:block;width:38px;height:1px;background:linear-gradient(90deg,transparent,#bf9b5e)}
-#badge:after{transform:rotate(180deg)}
+
 #area,#pins{transform-origin:164px 148px;animation:chartin .46s ease-out}
 @keyframes chartin{from{transform:scale(.75);opacity:.3}to{transform:scale(1);opacity:1}}
 #result{overflow-wrap:anywhere}
-body.reading .mark{display:none}body.reading main{padding-block:calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-bottom))}body.reading h1{font-size:23px}body.reading header{margin-bottom:24px}
+.reportHead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.identity{min-width:0}
+.grade{flex:none;min-width:65px;white-space:nowrap}
+.nameless{justify-content:center}
+.nameless .grade{display:flex;gap:12px;align-items:center}
+#cardName,#cardStats,#cardEffect{white-space:pre-wrap;word-break:normal;tab-size:2}
+#cardName{font:700 clamp(22px,5.8vw,28px)/1.32 var(--serif);color:#173c34;letter-spacing:.035em}
+#cardStats{font-size:14px;font-weight:500;color:#52675c;margin-top:5px;line-height:1.55}
+#cardEffect{margin-top:13px;font-size:17px;line-height:1.65;color:#243a33}
+#verdict{display:flex;align-items:flex-start;gap:9px;border-top:1px solid #ccbd9b9c;margin-top:16px;padding:13px 0 0;color:#17594a}
+#verdict svg{flex:none;margin-top:3px;color:#946623}
+#comment{font-size:16px;line-height:1.55;font-weight:580;text-wrap:pretty}
+body.reading .mark{display:none}body.reading main{padding-block:calc(20px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-bottom))}body.reading h1{font-size:23px}body.reading header{margin-bottom:24px}
 @media(max-width:660px){
  main{width:calc(100vw - 44px);padding:calc(26px + env(safe-area-inset-top)) 0 calc(26px + env(safe-area-inset-bottom))}
  header{margin-bottom:27px}.mark{width:163px;margin-bottom:7px}h1{font-size:30px}
@@ -91,12 +101,18 @@ body.reading .mark{display:none}body.reading main{padding-block:calc(24px + env(
  .input{margin:15px 0 19px}textarea{height:clamp(173px,28svh,280px);font-size:17px;padding:13px 13px 0}
  .bottom{padding:0 12px}.gold{height:51px;font-size:18px}footer{margin-top:23px;font-size:14px}
  #sky:after{inset:6px;border-radius:21px}
- #number{font-size:66px}
+ #number{font-size:48px}
+ #cardEffect{font-size:16px;line-height:1.58;margin-top:11px}
+ #cardStats{font-size:14px}
+ #comment{font-size:15px}
+ #verdict{gap:7px;margin-top:12px;padding-top:11px}
+ #radar{margin-top:12px;margin-bottom:16px}
+ body.reading header{margin-bottom:18px}
 }
 @media(max-height:690px){.mark{width:124px}header{margin-bottom:18px}h1{font-size:26px}main{padding-top:21px;padding-bottom:20px}textarea{height:clamp(124px,23svh,170px)}footer{margin-top:19px}.input{margin:11px 0 15px}.sheet{padding-top:20px;padding-bottom:23px}}
 @media(max-width:360px){.sheet{padding-inline:19px}.bar label{font-size:18px}#paste{min-height:35px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-height:730px){body.reading header{margin-bottom:17px}body.reading main{padding-block:18px}#radar{max-width:324px;margin-block:10px 16px}#number{font-size:54px}#badge{font-size:18px}body.reading footer{margin-top:18px}}
+@media(max-height:730px){body.reading header{margin-bottom:17px}body.reading main{padding-block:18px}#radar{max-width:324px;margin-block:10px 16px}#number{font-size:43px}#badge{font-size:14px}body.reading footer{margin-top:18px}}
 @media(max-width:350px){#ratings dt{font-size:14px}#ratings dd{font-size:20px}}
 
 #source{margin:0 0 14px;text-align:center;font-weight:600;color:#79501d;font-size:14px;line-height:1.5}
@@ -163,7 +179,20 @@ body.reading .mark{display:none}body.reading main{padding-block:calc(24px + env(
   </section>
   <section id="result" hidden aria-live="polite">
    <p id="source" role="status" hidden></p>
-   <div class="grade"><div id="number"></div><b id="badge"></b></div>
+   <div class="reportHead" id="reportHead">
+    <div class="identity" id="identity">
+     <h2 id="cardName"></h2>
+     <p id="cardStats" hidden></p>
+    </div>
+    <div class="grade" aria-label="总分"><div id="number"></div><b id="badge"></b></div>
+   </div>
+   <p id="cardEffect" aria-label="卡牌原文"></p>
+   <div id="verdict" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M4 21 15 10M7 18l.4-5.2C8 6.3 15.6 2.6 22 2c-.3 2.9-1 5.6-2.1 7.8L16 11l2.25 1a13 13 0 0 1-7.5 5.4Z"/>
+    </svg>
+    <p id="comment" aria-label="一句话短评"></p>
+   </div>
    <div id="radar" role="group" aria-label="六维评分，每项满分 100">
     <svg viewBox="0 0 328 296" fill="none" aria-hidden="true">
      <defs>
@@ -4044,7 +4073,7 @@ const connect=async(path,data,timeout,stage)=>{
  const ctrl=new AbortController(),limit=setTimeout(()=>ctrl.abort(),timeout);
  try{
   const req={credentials:'omit',cache:'no-store',signal:ctrl.signal};
-  if(data)Object.assign(req,{method:'POST',headers:{'content-type':'application/json','x-hsd-version':'8',accept:'application/x-ndjson'},body:JSON.stringify(data)});
+  if(data)Object.assign(req,{method:'POST',headers:{'content-type':'application/json','x-hsd-version':'9',accept:'application/x-ndjson'},body:JSON.stringify(data)});
   const res=await fetch(base+path,req);
   if(!(res.headers.get('content-type')||'').includes('application/x-ndjson')){
    return {status:res.status,ok:res.ok,obj:await res.json()}
@@ -4134,6 +4163,26 @@ $('paste').onclick=async()=>{
   raw.value=s;raw.scrollTop=0;edit()
  }catch{raw.focus();tell('请在输入框内长按，选择「粘贴」。')}
 };
+// Split only at existing line breaks. Never substitute normalized database text.
+function cardParts(text){
+ const lines=text.split(/\r?\n/),first=lines[0].trim();
+ const stats=/^(?:(?:中立|德鲁伊|圣骑士|骑士|战士|法师|猎人|术士|恶魔猎手|萨满(?:祭司)?|牧师|盗贼|潜行者|死亡骑士|普通|稀有|史诗|传说|随从|法术|武器|地标|英雄牌|[|｜·\s])+|[（(]?\d{1,3}(?:[）)]|[点个]?(?:费|水晶|法力|蓝)|\s*[/／]|\s|$)|[零一二两三四五六七八九十]+费|(?:费用|法力消耗)\s*[：:]?|\d{3}(?:龙|机械|野兽|恶魔|鱼人|元素|亡灵|图腾|海盗|纳迦)?$)/;
+ const action=/[。；：:，]|^(?:战吼|亡语|每当|回合结束|对战开始|你(?:的|在)|召唤|使一个|使1个|随机消灭|抽一张|抽1张|获得[+＋])/;
+ if(lines.length<2||first.length>24||action.test(first)||(/^\d/.test(first)&&stats.test(first)&&!/^(\d+)[^\d费蓝/／\s]{2,}$/.test(first))||/^(?:(?:中立|德鲁伊|圣骑士|战士|法师|猎人|术士|恶魔猎手|萨满祭司|牧师|盗贼|潜行者|死亡骑士)?(?:普通|稀有|史诗|传说)?(?:随从|法术|武器|地标|英雄牌))$/.test(first))return {name:'',stats:'',effect:text};
+ const name=lines.shift(),second=lines[0].trim();
+ const meta=second.length<=48&&stats.test(second)&&!/[。！，；]|(?:战吼|亡语|抉择|每当|召唤|使一个|抽一张|获得\+|造成|消灭)/.test(second);
+ return {name,stats:meta?lines.shift():'',effect:lines.join('\n')}
+}
+function presentCard(text,comment){
+ const parts=cardParts(text);
+ $('cardName').textContent=parts.name;
+ $('identity').hidden=!parts.name;
+ $('reportHead').classList.toggle('nameless',!parts.name);
+ $('cardStats').textContent=parts.stats;$('cardStats').hidden=!parts.stats;
+ $('cardEffect').textContent=parts.effect;$('cardEffect').hidden=!parts.effect;
+ $('comment').textContent=typeof comment==='string'?comment.trim():'';
+ $('verdict').hidden=!$('comment').textContent;
+}
 // Clockwise. Adjacent axes correspond to play, reading and execution.
 function drawRadar(axes){
  const points=new Map(axes);
@@ -4174,7 +4223,7 @@ function show(id){
  $('source').hidden=id!=='result'||!$('source').textContent;
  document.body.classList.toggle('reading',id==='result');window.scrollTo(0,0)
 }
-$('back').onclick=()=>{show('compose');sync()};
+$('back').onclick=()=>{show('compose');presentCard('','');sync()};
 submit.onclick=async()=>{
  if(active||submit.disabled||!raw.value.trim())return;
  const text=raw.value.trim();active=true;sync();tell();raw.blur();
@@ -4196,6 +4245,7 @@ submit.onclick=async()=>{
   const q=await review(text,stage),v=q?.result;
   if(!Number.isInteger(v?.score)){tell(q?.error||'评审暂时不可用，请稍后再试。');return}
   $('source').textContent=q.source||'';
+  presentCard(text,v.comment);
   drawRadar(v.axes);
   $('number').textContent=v.score;$('badge').textContent=v.label;
   $('number').parentElement.dataset.tone=v.score>=80?'high':v.score<40?'low':'';
