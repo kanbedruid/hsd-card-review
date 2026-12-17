@@ -44,7 +44,10 @@ textarea{display:block;outline:none;resize:none;border:0;width:100%;height:clamp
 textarea::placeholder{color:#8c8c7e;font-size:16px}
 .bottom{min-height:42px;padding:0 15px 2px;font-size:14px}
 #count{margin-left:auto;font-variant-numeric:tabular-nums;font-size:13px;color:#747766}
-#wipe{margin-left:-8px;padding:0 8px;font-size:14px}
+#wipe{margin-left:-8px;padding:0 8px;font-size:14px;font-weight:560;color:#1d5b4e;gap:6px;min-height:43px}
+#wipe:disabled{color:#6c7266;opacity:1;-webkit-text-fill-color:currentColor}
+#wipe svg{width:18px;height:18px}
+#wipe:not(:disabled):hover{background:#2757450c}
 .gold{width:100%;height:55px;border:1px solid #9a7135;box-shadow:inset 0 1px 0 #fff5c3,0 2px 0 #8e662e,0 4px 6px #6041162b;background:linear-gradient(105deg,#ddb671,#f4d697 42%,#f4d796 55%,#deb36c);font:700 19px var(--serif);color:#302913;letter-spacing:.11em;padding-left:14px;position:relative;border-radius:11px}
 .gold:before{content:"";position:absolute;inset:4px;border-radius:7px;border:1px solid #986d304d}
 .gold span{display:flex;align-items:center;gap:19px}
@@ -75,12 +78,19 @@ dialog p b{font-family:Georgia,serif;font-size:19px}
 .grade[data-tone="low"]{color:#87391e}
 #number{font:normal 76px/1.08 Georgia,serif;letter-spacing:-.045em}
 #badge{font:700 21px/1.5 var(--serif);letter-spacing:.09em;margin-left:.09em}
-#lead{font:700 19px/1.7 var(--serif);margin:19px 0;text-align:left;text-wrap:pretty}
-.review{border-top:1px solid #80673543;padding:4px 0 5px;margin-bottom:22px}
-.review h3{margin:15px 0 4px;font:700 16px/1.6 var(--serif);color:#805120;letter-spacing:.07em}
-.review p{font-size:16px;line-height:1.8;color:#253939;white-space:pre-line}
+#radar{width:calc(100% + 22px);max-width:425px;margin:16px auto 24px;position:relative;left:50%;transform:translateX(-50%);margin-left:0;isolation:isolate}
+#radar svg{width:100%;display:block;overflow:visible}
+#ratings{margin:0;position:absolute;inset:0}
+#ratings div{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+#ratings dt{font-weight:550;font-size:clamp(14px,3.8vw,16px);line-height:1.4;color:#33493f}
+#ratings dd{margin:2px 0 0;font:600 clamp(21px,5.9vw,25px)/1.08 Georgia,serif;color:#185647;font-variant-numeric:tabular-nums}
+#badge{display:flex;align-items:center;gap:12px;justify-content:center}
+#badge:after,#badge:before{content:"";display:block;width:38px;height:1px;background:linear-gradient(90deg,transparent,#bf9b5e)}
+#badge:after{transform:rotate(180deg)}
+#area,#pins{transform-origin:164px 148px;animation:chartin .46s ease-out}
+@keyframes chartin{from{transform:scale(.75);opacity:.3}to{transform:scale(1);opacity:1}}
 #result{overflow-wrap:anywhere}
-body.reading .mark{display:none}body.reading h1{font-size:23px}body.reading header{margin-bottom:24px}
+body.reading .mark{display:none}body.reading main{padding-block:calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-bottom))}body.reading h1{font-size:23px}body.reading header{margin-bottom:24px}
 @media(max-width:660px){
  main{width:calc(100vw - 44px);padding:calc(26px + env(safe-area-inset-top)) 0 calc(26px + env(safe-area-inset-bottom))}
  header{margin-bottom:27px}.mark{width:163px;margin-bottom:7px}h1{font-size:30px}
@@ -94,6 +104,8 @@ body.reading .mark{display:none}body.reading h1{font-size:23px}body.reading head
 @media(max-height:690px){.mark{width:124px}header{margin-bottom:18px}h1{font-size:26px}main{padding-top:21px;padding-bottom:20px}textarea{height:clamp(124px,23svh,170px)}footer{margin-top:19px}.input{margin:11px 0 15px}.sheet{padding-top:20px;padding-bottom:23px}}
 @media(max-width:360px){.sheet{padding-inline:19px}.bar label{font-size:18px}#paste{min-height:35px}dialog{padding-inline:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:730px){body.reading header{margin-bottom:17px}body.reading main{padding-block:18px}#radar{max-width:324px;margin-block:10px 16px}#number{font-size:54px}#badge{font-size:18px}body.reading footer{margin-top:18px}}
+@media(max-width:350px){#ratings dt{font-size:14px}#ratings dd{font-size:20px}}
 </style></head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -138,7 +150,7 @@ body.reading .mark{display:none}body.reading h1{font-size:23px}body.reading head
   <section id="compose">
    <div class="bar"><label for="raw">卡牌设计</label><button id="paste" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#clipboard"/></svg>粘贴</button></div>
    <div class="input"><textarea id="raw" spellcheck="false" maxlength="1400" aria-label="卡牌设计" placeholder="在这里写下你的卡牌…"></textarea>
-   <div class="bottom"><button id="wipe" type="button" hidden>清空</button><span id="count">0 / 1400</span></div></div>
+   <div class="bottom"><button id="wipe" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.8H8.7a2 2 0 0 0-1.6.8L1.8 12l5.3 7.4a2 2 0 0 0 1.6.8h11.8a1.5 1.5 0 0 0 1.5-1.5V5.3a1.5 1.5 0 0 0-1.5-1.5Z"/><path d="m10.9 8.7 6.6 6.6m0-6.6-6.6 6.6"/></svg>清空</button><span id="count">0 / 1400</span></div></div>
    <button type="button" id="submit" class="gold" disabled><span>开始评分</span></button>
   </section>
   <section id="busy" hidden aria-live="polite" aria-busy="true">
@@ -148,8 +160,19 @@ body.reading .mark{display:none}body.reading h1{font-size:23px}body.reading head
   </section>
   <section id="result" hidden aria-live="polite">
    <div class="grade"><div id="number"></div><b id="badge"></b></div>
-   <h2 id="lead"></h2>
-   <div class="review"><h3>游戏性</h3><p id="play"></p><h3>表达</h3><p id="art"></p><h3>复核</h3><p id="check"></p></div>
+   <div id="radar" role="group" aria-label="六维评分，每项满分 100">
+    <svg viewBox="0 0 328 296" fill="none" aria-hidden="true">
+     <defs>
+      <linearGradient id="jade" x1="0.22" y1="0" x2=".72" y2="1">
+       <stop stop-color="#257c67" stop-opacity=".43"/><stop offset="1" stop-color="#4ba08a" stop-opacity=".17"/>
+      </linearGradient>
+     </defs>
+     <g id="net" stroke-linejoin="round"></g>
+     <polygon id="area" stroke="#176455" fill="url(#jade)" stroke-width="2.2" stroke-linejoin="round"/>
+     <g id="pins" stroke="#fcf9e9" stroke-width="1.6" fill="#155746"></g>
+    </svg>
+    <dl id="ratings"></dl>
+   </div>
    <button type="button" class="gold" id="back"><span>返回编辑</span></button>
   </section>
   <p id="message" role="alert" hidden></p>
@@ -169,7 +192,7 @@ let remaining=null,active=false,seq=0,alarm,expires=0;
 const tell=(s='')=>{$('message').textContent=s;$('message').hidden=!s};
 const sync=()=>{
  $('count').textContent=raw.value.length+' / 1400';
- $('wipe').hidden=!raw.value;
+ $('wipe').disabled=!raw.value;
  submit.disabled=active||remaining===0||!raw.value.trim()||raw.value.length>1400
 };
 function setQuota(q){
@@ -196,7 +219,7 @@ async function refresh(){
 }
 const edit=()=>{tell();sync()};
 raw.addEventListener('input',edit);
-$('wipe').onclick=()=>{raw.value='';edit();raw.focus()};
+$('wipe').onclick=()=>{raw.value='';raw.scrollTop=0;edit();raw.focus()};
 $('paste').onclick=async()=>{
  try{
   const s=await navigator.clipboard.readText();
@@ -213,6 +236,40 @@ submit.onclick=async()=>{
  }
  if(!submit.disabled&&!dialog.open){$('balance').textContent=remaining;dialog.showModal()}
 };
+// Clockwise. Adjacent axes correspond to play, reading and execution.
+function drawRadar(axes){
+ const points=new Map(axes);
+ const order=['决策空间','场面变化','独创性','完成度','阅读趣味','主题表达'];
+ if(points.size!==6||order.some(k=>!Number.isInteger(points.get(k))||points.get(k)<0||points.get(k)>100))throw Error('invalid ratings');
+ const svg=(g,name,obj)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [k,v] of Object.entries(obj))el.setAttribute(k,v);
+  g.appendChild(el)
+ };
+ const net=$('net'),pins=$('pins'),list=$('ratings');
+ for(const g of [net,pins,list])g.replaceChildren();
+ const coords=(i,n)=>[164+Math.sin(i*Math.PI/3)*.93*n,148-Math.cos(i*Math.PI/3)*.93*n];
+ const path=f=>order.map((k,i)=>coords(i,f(k)).join(',')).join(' ');
+ for(let n=100;n>0;n-=20){
+  svg(net,'polygon',{points:path(()=>n),stroke:n===100?'#b5a078':'#cdc7ac','stroke-width':n===100?1.25:1,fill:n%40?'#ddd8b8':'#fffdf4','fill-opacity':n%40?.19:.65})
+ }
+ for(let i=0;i<6;i++){
+  const [x,y]=coords(i,100);
+  svg(net,'line',{x1:164,y1:148,x2:x,y2:y,stroke:'#c1bc9f','stroke-width':.93});
+  svg(net,'circle',{cx:x,cy:y,r:2.15,fill:'#aa8b56'})
+ }
+ $('area').setAttribute('points',path(k=>points.get(k)));
+ for(let i=0;i<6;i++){
+  const key=order[i],value=points.get(key);
+  const [x,y]=coords(i,value);
+  svg(pins,'circle',{cx:x,cy:y,r:3.9});
+  const label=document.createElement('div'),term=document.createElement('dt'),num=document.createElement('dd');
+  label.style.left=[50,87.65,87.65,50,12.35,12.35][i]+'%';
+  label.style.top=[8.4,34.3,65.7,91.6,65.7,34.3][i]+'%';
+  term.textContent=key;num.textContent=value;label.append(term,num);list.append(label)
+ }
+}
+
 function show(id){
  for(const k of ['compose','busy','result'])$(k).hidden=k!==id;
  document.body.classList.toggle('reading',id==='result');window.scrollTo(0,0)
@@ -226,16 +283,17 @@ $('yes').onclick=async()=>{
  const progress=()=>{
   const t=(performance.now()-start)/1000;
   bar.style.width=(6+90*(1-Math.exp(-t/5.5)))+'%';
-  $('busyText').textContent=t<2?'正在读牌':t<5?'正在推演对局':t<10?'正在斟酌评分':'正在等待评语'
+  $('busyText').textContent=t<2?'正在读牌':t<5?'正在推演对局':t<10?'正在斟酌评分':'正在核对分数'
  };
  bar.style.width='0';show('busy');progress();
  const tick=setInterval(progress,350);
  let q,good=false;
  try{
-  const r=await fetch(base+'/api/review',{method:'POST',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(100000),headers:{'content-type':'application/json','x-hsd-version':'5'},body:JSON.stringify({id:crypto.randomUUID(),raw:text})});
+  const r=await fetch(base+'/api/review',{method:'POST',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(100000),headers:{'content-type':'application/json','x-hsd-version':'6'},body:JSON.stringify({id:crypto.randomUUID(),raw:text})});
   q=await r.json();const v=q?.result;
   if(!r.ok||!Number.isInteger(v?.score)){tell(q?.error||'评审暂时不可用，请稍后再试。');return}
-  for(const [k,val] of Object.entries({number:v.score,badge:v.label,lead:v.title,play:v.play,art:v.art,check:v.check}))$(k).textContent=val;
+  drawRadar(v.axes);
+  $('number').textContent=v.score;$('badge').textContent=v.label;
   $('number').parentElement.dataset.tone=v.score>=80?'high':v.score<40?'low':'';
   clearInterval(tick);bar.style.width='100%';$('busyText').textContent='评分完成';
   await new Promise(r=>setTimeout(r,490));good=true
