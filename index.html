@@ -21,7 +21,7 @@ header{text-align:center;margin:0 0 32px}
 .mark{width:204px;display:block;margin:0 auto 9px;filter:drop-shadow(0 5px 9px #03141060)}
 h1,h2,h3,p{margin:0}
 h1{font:700 clamp(29px,4.2vw,40px)/1.34 var(--serif);color:#f4e5bb;letter-spacing:.14em;padding-left:.14em;text-shadow:0 3px 12px #04141785}
-.sheet,dialog{position:relative;background:radial-gradient(ellipse at 50% 22%,#fffdf5 18%,#faf6e8 63%,#f0e5ce 100%);border:1px solid #f5dfab;border-radius:22px;box-shadow:0 0 0 2px #8f6c3a,0 0 0 5px #0c201d,0 0 0 6px #d5ad6550,0 22px 65px #02191ac2,0 4px 12px #07191780,inset 0 0 20px #c8a46224}
+.sheet{position:relative;background:radial-gradient(ellipse at 50% 22%,#fffdf5 18%,#faf6e8 63%,#f0e5ce 100%);border:1px solid #f5dfab;border-radius:22px;box-shadow:0 0 0 2px #8f6c3a,0 0 0 5px #0c201d,0 0 0 6px #d5ad6550,0 22px 65px #02191ac2,0 4px 12px #07191780,inset 0 0 20px #c8a46224}
 .sheet{padding:31px 36px 35px}
 .trim{position:absolute;inset:8px;pointer-events:none;border:1px solid var(--edge);border-radius:15px}
 .trim svg{position:absolute;color:#b19057;width:33px;height:33px}
@@ -34,7 +34,7 @@ button{cursor:pointer;background:none;border:none;border-radius:9px;display:inli
 button:disabled{cursor:default}
 button:active:not(:disabled){transform:translateY(1.5px)}
 button:focus-visible{outline:3px solid #498e76;outline-offset:3px}
-.bar,.bottom,.opts{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar,.bottom{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .bar label{font:700 21px/1.3 var(--serif);letter-spacing:.08em}
 #paste{font-size:15px;font-weight:550;color:#215e50;border:1px solid #336a5542;background:#fffef673;padding:4px 14px}
 #paste svg{width:18px;height:18px}
@@ -53,19 +53,11 @@ textarea::placeholder{color:#8c8c7e;font-size:16px}
 .gold span{display:flex;align-items:center;gap:19px}
 .gold span:before,.gold span:after{content:'';width:5px;height:5px;border:1px solid #8f6626;transform:rotate(45deg);background:#9c79352e}
 .gold:disabled{filter:saturate(.72);color:#695229}
-@media(hover:hover){.gold:hover:not(:disabled),.yes:hover{filter:brightness(1.045)}#paste:hover{background:#e4ecdf}}
+@media(hover:hover){.gold:hover:not(:disabled){filter:brightness(1.045)}#paste:hover{background:#e4ecdf}}
 footer{text-align:center;margin:26px auto 0;line-height:1.5;color:#c9d6ca;font-size:14px;letter-spacing:.06em}
 footer b{font:600 17px Georgia,serif;color:#f7dea9;letter-spacing:.025em}
 #source{font-size:14px;color:#eadbb0}
 #message{margin-top:15px;text-align:center;font-size:14px;color:#923e20}
-dialog{padding:29px 25px 23px;color:var(--ink);text-align:center;width:min(360px,100vw - 52px);max-width:none;overflow:visible;border-radius:17px}
-dialog::backdrop{background:#04171acd;backdrop-filter:blur(5px)}
-dialog h2{font:700 22px/1.5 var(--serif);margin-bottom:12px}
-dialog p b{font-family:Georgia,serif;font-size:19px}
-.note{font-size:14px;color:var(--soft);margin-top:4px}
-.opts{margin-top:23px;gap:12px}
-.opts button{flex:1;min-height:46px;font-weight:600;border:1px solid #b1b5a4}
-.opts .yes{background:#165446;color:#fff9e4;border-color:#104c40}
 #busy{text-align:center;min-height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column}
 #busy strong{font:650 21px var(--serif);letter-spacing:.06em}
 .turn{width:49px;height:49px;display:grid;place-items:center;border:1px solid #b79652;border-radius:50%;margin-bottom:29px;outline:1px dashed #c5ad79;outline-offset:5px;animation:turn 10s linear infinite}
@@ -102,10 +94,21 @@ body.reading .mark{display:none}body.reading main{padding-block:calc(24px + env(
  #number{font-size:66px}
 }
 @media(max-height:690px){.mark{width:124px}header{margin-bottom:18px}h1{font-size:26px}main{padding-top:21px;padding-bottom:20px}textarea{height:clamp(124px,23svh,170px)}footer{margin-top:19px}.input{margin:11px 0 15px}.sheet{padding-top:20px;padding-bottom:23px}}
-@media(max-width:360px){.sheet{padding-inline:19px}.bar label{font-size:18px}#paste{min-height:35px}dialog{padding-inline:17px}}
+@media(max-width:360px){.sheet{padding-inline:19px}.bar label{font-size:18px}#paste{min-height:35px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-height:730px){body.reading header{margin-bottom:17px}body.reading main{padding-block:18px}#radar{max-width:324px;margin-block:10px 16px}#number{font-size:54px}#badge{font-size:18px}body.reading footer{margin-top:18px}}
 @media(max-width:350px){#ratings dt{font-size:14px}#ratings dd{font-size:20px}}
+
+#source{margin:0 0 14px;text-align:center;font-weight:600;color:#79501d;font-size:14px;line-height:1.5}
+
+#budget{margin:0 auto;width:calc(100% - 32px);max-width:528px}
+.amount{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:500;color:#e2e9d9;font-size:14px;line-height:20px}
+#spent{font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#f1d8a4}
+#usage{margin-top:8px;height:6px;background:rgba(224,235,207,.2);border-radius:6px;overflow:hidden}
+#usage div{background:linear-gradient(90deg,#ce9f54,#f8db97);width:0;height:100%;transition:width .45s;border-radius:inherit}
+#limitNote,#privacy{font-size:clamp(12px,3.3vw,13px);line-height:1.5;letter-spacing:0;text-wrap:balance}
+#limitNote{margin-top:10px;color:#d3ded5}#privacy{margin-top:3px;color:#b5c8bd}
+@media(max-height:760px){footer{margin-top:19px}#limitNote{margin-top:7px}.mark{width:134px}header{margin-bottom:19px}}
 </style></head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -151,14 +154,15 @@ body.reading .mark{display:none}body.reading main{padding-block:calc(24px + env(
    <div class="bar"><label for="raw">卡牌设计</label><button id="paste" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#clipboard"/></svg>粘贴</button></div>
    <div class="input"><textarea id="raw" spellcheck="false" maxlength="1400" aria-label="卡牌设计" placeholder="在这里写下你的卡牌…"></textarea>
    <div class="bottom"><button id="wipe" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.8H8.7a2 2 0 0 0-1.6.8L1.8 12l5.3 7.4a2 2 0 0 0 1.6.8h11.8a1.5 1.5 0 0 0 1.5-1.5V5.3a1.5 1.5 0 0 0-1.5-1.5Z"/><path d="m10.9 8.7 6.6 6.6m0-6.6-6.6 6.6"/></svg>清空</button><span id="count">0 / 1400</span></div></div>
-   <button type="button" id="submit" class="gold" disabled><span>开始评分</span></button>
+   <button type="button" id="submit" aria-describedby="privacy" class="gold" disabled><span>开始评分</span></button>
   </section>
-  <section id="busy" hidden aria-live="polite" aria-busy="true">
+  <section id="busy" hidden aria-live="polite">
    <div class="turn" aria-hidden="true"><i></i></div>
    <strong id="busyText">正在读牌</strong>
    <div id="meter" role="progressbar" aria-label="评分进度"><div></div></div>
   </section>
   <section id="result" hidden aria-live="polite">
+   <p id="source" role="status" hidden></p>
    <div class="grade"><div id="number"></div><b id="badge"></b></div>
    <div id="radar" role="group" aria-label="六维评分，每项满分 100">
     <svg viewBox="0 0 328 296" fill="none" aria-hidden="true">
@@ -177,22 +181,26 @@ body.reading .mark{display:none}body.reading main{padding-block:calc(24px + env(
   </section>
   <p id="message" role="alert" hidden></p>
  </div>
- <footer id="source" role="status" hidden></footer>
+ <footer>
+  <div id="budget">
+   <div class="amount"><span>今日预算已用</span><span id="spent">同步中…</span></div>
+   <div id="usage" role="progressbar" aria-label="今日预算已用" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+  </div>
+  <p id="limitNote">全站每日上限10美元，用完后无法评卡，请节省使用</p>
+  <p id="privacy">评分时将卡面发送至 OpenAI</p>
+ </footer>
 </main>
-<dialog aria-labelledby="question" id="confirm"><form method="dialog">
- <h2 id="question">确认开始评分？</h2>
- <p class="note">卡面将发送至 OpenAI 评分。<br>连接失败时使用本地试评。</p>
- <div class="opts"><button value="cancel">取消</button><button type="button" class="yes" id="yes">确认评分</button></div>
-</form></dialog>
 <script>(()=>{
 'use strict';
-const $=id=>document.getElementById(id),raw=$('raw'),submit=$('submit'),dialog=$('confirm'),base='https://hsd-review-mobile-q7c.kanbedruid.chatgpt.site';
-let active=false;
+const $=id=>document.getElementById(id),raw=$('raw'),submit=$('submit'),base='https://hsd-review-mobile-q7c.kanbedruid.chatgpt.site';
+const portable=['file:','content:'].includes(location.protocol);
+let active=false,exhausted=false;
 const tell=(s='')=>{$('message').textContent=s;$('message').hidden=!s};
 const sync=()=>{
  $('count').textContent=raw.value.length+' / 1400';
  $('wipe').disabled=!raw.value;
- submit.disabled=active||!raw.value.trim()||raw.value.length>1400
+ submit.querySelector('span').textContent=exhausted?'今日预算已用完':'开始评分';
+ submit.disabled=exhausted||active||!raw.value.trim()||raw.value.length>1400
 };
 // A network failure never fabricates an AI result. This is a separate
 // rules-only estimate. The original offline evaluator supplies mechanical
@@ -4032,33 +4040,86 @@ function evaluateDesign(p,cfg){
  return async raw=>{if(!run)run=prepare();return (await run)(raw)}
 })();
 
-const connect=async(path,data,timeout)=>{
+const connect=async(path,data,timeout,stage)=>{
  const ctrl=new AbortController(),limit=setTimeout(()=>ctrl.abort(),timeout);
  try{
   const req={credentials:'omit',cache:'no-store',signal:ctrl.signal};
-  if(data)Object.assign(req,{method:'POST',headers:{'content-type':'application/json','x-hsd-version':'7'},body:JSON.stringify(data)});
+  if(data)Object.assign(req,{method:'POST',headers:{'content-type':'application/json','x-hsd-version':'8',accept:'application/x-ndjson'},body:JSON.stringify(data)});
   const res=await fetch(base+path,req);
-  const obj=await res.json();
-  return {status:res.status,ok:res.ok,obj}
+  if(!(res.headers.get('content-type')||'').includes('application/x-ndjson')){
+   return {status:res.status,ok:res.ok,obj:await res.json()}
+  }
+  // Consume stage notifications without exposing any draft analysis or scores.
+  const reader=res.body.getReader(),decoder=new TextDecoder();
+  let pending='',result;
+  for(;;){
+   const {done,value}=await reader.read();
+   pending+=decoder.decode(value,{stream:!done});
+   const items=pending.split('\n');pending=done?'':items.pop();
+   for(const line of items){
+    if(!line.trim())continue;
+    const x=JSON.parse(line);
+    if(x.stage)stage(x.stage);
+    else if(x.result||x.error)result={ok:!!x.result,status:x.status||200,obj:x};
+   }
+   if(done)break;
+  }
+  if(!result)throw Error('incomplete');
+  return result
  }finally{clearTimeout(limit)}
 };
-async function review(text){
+let refreshId=0,timer,lastSync=0;
+const usage=$('usage'),spent=$('spent');
+function resetBudget(){
+ lastSync=0;spent.textContent='暂未连接';usage.removeAttribute('aria-valuenow');
+ usage.removeAttribute('aria-valuetext');usage.firstElementChild.style.width='0'
+}
+async function refreshBudget(){
+ clearTimeout(timer);
+ const seq=++refreshId;
+ if(document.hidden||navigator.onLine===false){if(navigator.onLine===false)resetBudget();return false}
+ let next=12000;
+ try{
+  const s=await connect('/api/status',null,10000);
+  if(seq!==refreshId)return !!s.obj?.ready;
+  const {used,limit}=s.obj?.budget||{};
+  if(!s.ok||!s.obj.ready||!Number.isFinite(used)||used<0||!(limit>0))throw Error('unavailable');
+  lastSync=Date.now();
+  exhausted=!!s.obj.budget.exhausted||used>=limit;sync();
+  next=Math.min(next,Math.max(300,s.obj.reset-s.obj.now+120));
+  const pct=Math.min(100,used/limit*100),label='$'+(used/1e6).toFixed(3)+' / $'+(limit/1e6).toFixed(2);
+  spent.textContent=label;
+  usage.setAttribute('aria-valuenow',pct.toFixed(2));
+  usage.setAttribute('aria-valuetext','全站预估已用 '+label+'，北京时间零点重置');
+  usage.firstElementChild.style.width=pct+'%';
+  return true
+ }catch{
+  if(seq===refreshId)resetBudget();
+  return false
+ }finally{
+  if(seq===refreshId&&!document.hidden)timer=setTimeout(refreshBudget,next)
+ }
+}
+document.addEventListener('visibilitychange',refreshBudget);
+window.addEventListener('online',refreshBudget);
+window.addEventListener('offline',refreshBudget);
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshBudget()});
+refreshBudget();
+async function review(text,stage){
  if(/sk-(?:proj-)?[a-zA-Z0-9_-]{24,}/.test(text))return {error:'卡面似乎包含密钥，请先移除。'};
- let why='AI 未连接';
+ let why='未连接 AI';
  if(navigator.onLine!==false){
   try{
-   // No network dependency on load. Probe only after confirmation so an
-   // unreachable AI service doesn't stall the page or receive repeated posts.
-   const status=await connect('/api/status',null,5600);
-   if(status.ok&&status.obj.ready){
-    const r=await connect('/api/review',{id:crypto.randomUUID(),raw:text},94000);
-    if(r.ok||[400,403,409,413,422].includes(r.status))return r.obj;
-    if(r.status===429)why='今日 AI 预算已用完';
-    else why='AI 暂未返回结果'
-   }
+   if(base&&Date.now()-lastSync>20000&&!(await refreshBudget()))throw Error('offline');
+   if(exhausted)return {error:'今日预算已用完，北京时间零点恢复。'}
+   stage('read');
+   const r=await connect('/api/review',{id:crypto.randomUUID(),raw:text},153000,stage);
+   return r.obj?.result||r.obj?.error?r.obj:{error:'AI 评审未完成，请稍后重试。'}
   }catch{}
  }else why='当前离线';
- $('busyText').textContent='正在本地试评';
+ if(exhausted)return {error:'今日预算已用完，北京时间零点恢复。'};
+ if(!portable)return {error:why+'，请检查网络后重试。'};
+ stage('local');
  const result=await localReview(text);
  return result?{result,source:'本地试评 · '+why}:{error:why+'，本地无法可靠识别这张卡。'}
 }
@@ -4072,10 +4133,6 @@ $('paste').onclick=async()=>{
   if(s.length>1400)return tell('剪贴板超过 1400 字，请精简后再粘贴。');
   raw.value=s;raw.scrollTop=0;edit()
  }catch{raw.focus();tell('请在输入框内长按，选择「粘贴」。')}
-};
-submit.onclick=()=>{
- if(submit.disabled||dialog.open)return;
- tell();dialog.showModal()
 };
 // Clockwise. Adjacent axes correspond to play, reading and execution.
 function drawRadar(axes){
@@ -4113,34 +4170,38 @@ function drawRadar(axes){
 
 function show(id){
  for(const k of ['compose','busy','result'])$(k).hidden=k!==id;
+ $('privacy').hidden=id!=='compose';
  $('source').hidden=id!=='result'||!$('source').textContent;
  document.body.classList.toggle('reading',id==='result');window.scrollTo(0,0)
 }
 $('back').onclick=()=>{show('compose');sync()};
-$('yes').onclick=async()=>{
- if(active||!dialog.open||submit.disabled)return;
- const text=raw.value.trim();active=true;sync();dialog.close();tell();
+submit.onclick=async()=>{
+ if(active||submit.disabled||!raw.value.trim())return;
+ const text=raw.value.trim();active=true;sync();tell();raw.blur();
  const bar=$('meter').firstElementChild;
- const start=performance.now();
- const progress=()=>{
-  const t=(performance.now()-start)/1000;
-  bar.style.width=(6+90*(1-Math.exp(-t/5.5)))+'%';
-  $('busyText').textContent=t<2?'正在读牌':t<5?'正在推演对局':t<10?'正在斟酌评分':'正在核对分数'
+ const stages={connect:[3,10,'正在连接评卡室'],read:[10,53,'正在推演局面与解读卡意'],check:[56,95,'正在核对联动与六维评分'],local:[95,98,'正在本地试评']};
+ let phase,started;
+ const update=()=>{
+  const [from,to]=stages[phase];
+  bar.style.width=(from+(to-from)*(1-Math.exp(-(performance.now()-started)/12000)))+'%'
  };
- bar.style.width='0';show('busy');progress();
- const tick=setInterval(progress,350);
- let q,good=false;
+ const stage=k=>{
+  if(!Object.hasOwn(stages,k)||phase===k)return;
+  phase=k;if(k==='check')refreshBudget();started=performance.now();$('busyText').textContent=stages[k][2];update()
+ };
+ bar.style.width='0';show('busy');stage('connect');
+ const tick=setInterval(update,300);
+ let good=false;
  try{
-  q=await review(text);const v=q?.result;
+  const q=await review(text,stage),v=q?.result;
   if(!Number.isInteger(v?.score)){tell(q?.error||'评审暂时不可用，请稍后再试。');return}
   $('source').textContent=q.source||'';
   drawRadar(v.axes);
   $('number').textContent=v.score;$('badge').textContent=v.label;
   $('number').parentElement.dataset.tone=v.score>=80?'high':v.score<40?'low':'';
-  clearInterval(tick);bar.style.width='100%';$('busyText').textContent='评分完成';
-  await new Promise(r=>setTimeout(r,490));good=true
+  bar.style.width='100%';good=true
  }catch{tell('评审暂时不可用，请稍后再试。')}
- finally{clearInterval(tick);active=false;show(good?'result':'compose');sync()}
+ finally{clearInterval(tick);active=false;show(good?'result':'compose');sync();refreshBudget()}
 };
 window.addEventListener('pageshow',sync);sync();
 try{
